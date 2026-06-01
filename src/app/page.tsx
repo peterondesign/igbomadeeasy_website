@@ -1,295 +1,162 @@
-'use client';
-
-import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
+import SiteNav from '../components/SiteNav';
+import RecentPosts from '../components/RecentPosts';
+
+const APP_STORE_URL = 'https://apps.apple.com/';
+
+const featureCards = [
+  {
+    title: 'Every lesson starts with a conversation',
+    subtitle: 'Connect with Igbo language through everyday conversations.',
+    image: '/images/feature-conversation.svg'
+  },
+  {
+    title: 'Find your voice in Igbo',
+    subtitle: 'Listen and speak from your first lesson.',
+    image: '/images/feature-voice.svg'
+  },
+  {
+    title: '30+ lessons',
+    subtitle: 'With new lessons added each month.',
+    image: '/images/feature-lessons.svg'
+  },
+  {
+    title: 'Available offline',
+    subtitle: 'Continue learning even without an internet connection.',
+    image: '/images/feature-offline.svg'
+  }
+];
 
 export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  const characters = [
-    {
-      name: 'Chioma',
-      role: 'Your guide to Igbo culture',
-      emoji: '👩‍🎓',
-      description: 'Expert in cultural nuances and traditions'
-    },
-    {
-      name: 'Chinedu',
-      role: 'Native Igbo speaker',
-      emoji: '👨‍💼',
-      description: 'Master of pronunciation and grammar'
-    },
-    {
-      name: 'Ngozi',
-      role: 'Daily practice coach',
-      emoji: '👩‍🏫',
-      description: 'Keeps you motivated and on track'
-    },
-    {
-      name: 'Emeka',
-      role: 'Conversational expert',
-      emoji: '👨‍💬',
-      description: 'Helps you speak with confidence'
-    }
-  ];
-
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#131313' }}>
-      {/* Navigation */}
-      <nav className="relative flex items-center justify-between px-6 py-4 border-b border-gray-800">
-        <Link href="/" className="flex items-center gap-2">
-          <img src="/images/logo.png" alt="IgboMadeEasy Logo" className="w-8 h-8" />
-          <span className="font-semibold text-white">IgboMadeEasy</span>
-        </Link>
-        
-        <div className="hidden md:flex items-center gap-8">
-          <Link href="/" className="text-sm text-white hover:text-gray-300 transition">Home</Link>
-          <Link href="/pricing" className="text-sm text-gray-300 hover:text-white transition">Pricing</Link>
-          <a href="#" className="text-sm text-gray-300 hover:text-white transition">About</a>
-          <a href="#" className="text-sm text-gray-300 hover:text-white transition">Contact</a>
-        </div>
-        
-        <button className="hidden md:inline-flex text-white px-4 py-2 rounded text-sm font-medium border" style={{ borderColor: '#FFDE92', color: '#FFDE92' }}>
-          Download
-        </button>
+    <div className="min-h-screen bg-[#efefef] text-[#0b1020]">
+      <SiteNav active="home" />
 
-        <button
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-gray-700"
-          style={{ backgroundColor: 'rgba(255, 222, 146, 0.06)' }}
-          aria-label="Toggle mobile menu"
-          aria-expanded={mobileMenuOpen}
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-        >
-          <span className="sr-only">Menu</span>
-          <div className="relative w-5 h-4">
-            <span
-              className={`absolute left-0 top-0 h-0.5 w-5 bg-white transition-transform duration-300 ${mobileMenuOpen ? 'translate-y-1.5 rotate-45' : ''}`}
-            />
-            <span
-              className={`absolute left-0 top-1.5 h-0.5 w-5 bg-white transition-opacity duration-300 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'}`}
-            />
-            <span
-              className={`absolute left-0 top-3 h-0.5 w-5 bg-white transition-transform duration-300 ${mobileMenuOpen ? '-translate-y-1.5 -rotate-45' : ''}`}
-            />
-          </div>
-        </button>
+      <main>
+        <section className="relative mx-auto max-w-4xl px-4 pb-20 pt-12 text-center">
+          <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-[#ffde92]/70 blur-[130px]" />
 
-        <div
-          className={`md:hidden absolute left-4 right-4 top-full mt-3 rounded-2xl border border-gray-700 overflow-hidden transition-all duration-300 z-30 ${
-            mobileMenuOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
-          }`}
-          style={{ backgroundColor: 'rgba(19, 19, 19, 0.95)', backdropFilter: 'blur(8px)' }}
-        >
-          <div className="p-4 space-y-1">
-            <Link href="/" className="block px-4 py-3 rounded-lg text-white" style={{ backgroundColor: 'rgba(255, 222, 146, 0.12)' }} onClick={() => setMobileMenuOpen(false)}>
-              Home
-            </Link>
-            <Link href="/pricing" className="block px-4 py-3 rounded-lg text-gray-200 hover:text-white hover:bg-gray-800/60 transition" onClick={() => setMobileMenuOpen(false)}>
-              Pricing
-            </Link>
-            <a href="#" className="block px-4 py-3 rounded-lg text-gray-200 hover:text-white hover:bg-gray-800/60 transition" onClick={() => setMobileMenuOpen(false)}>
-              About
-            </a>
-            <a href="#" className="block px-4 py-3 rounded-lg text-gray-200 hover:text-white hover:bg-gray-800/60 transition" onClick={() => setMobileMenuOpen(false)}>
-              Contact
-            </a>
-            <button className="w-full mt-2 py-3 rounded-lg font-semibold text-black" style={{ backgroundColor: '#FFDE92' }}>
-              Download
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero Section */}
-      <section className="px-6 py-20 flex items-center justify-between max-w-7xl mx-auto">
-        <div className="flex-1 pr-12">
-          <h1 className="text-5xl font-bold leading-tight mb-4 text-white">
-            Speak <span style={{ backgroundColor: '#FFDE92', color: '#131313' }} className="px-2">Igbo</span> confidently from Day One
+          <h1 className="relative text-6xl font-extrabold leading-[0.9] tracking-[-0.055em] sm:text-7xl">
+            Speak Igbo
+            <br />
+            confidently from
+            <br />
+            day one.
           </h1>
-          
-          <p className="text-gray-400 text-lg mb-8">
-            Learn Igbo with interactive lessons, daily practice reminders, and personalized guidance from native speakers. Start your journey to fluency today.
+
+          <div className="relative mx-auto mt-8 flex w-full max-w-md justify-center">
+            <Image
+              src="/images/hero.png"
+              alt="IgboMadeEasy app interface"
+              width={420}
+              height={560}
+              className="h-auto w-[78%] max-w-sm"
+              priority
+            />
+          </div>
+
+          <h2 className="mx-auto mt-8 max-w-2xl text-4xl font-bold leading-[0.92] tracking-[-0.045em] sm:text-5xl">
+            Learn Igbo through connection,
+            <br />
+            not memorization.
+          </h2>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-snug text-[#41506a]">
+            Practice real phrases and repeat them until they feel natural. Speak useful phrases from your first lesson.
           </p>
-          
-          <div className="flex gap-4 mb-12">
-            <button className="text-white px-6 py-3 rounded font-medium border-2" style={{ borderColor: '#FFDE92', backgroundColor: '#FFDE92', color: '#131313' }}>
-              Start Learning Free
-            </button>
-            <Link href="/pricing" className="border-2 px-6 py-3 rounded font-medium text-white hover:bg-gray-900 transition" style={{ borderColor: '#FFDE92' }}>
-              View Pricing
-            </Link>
-          </div>
-          
-          <div className="flex items-center gap-3">
-            <div className="flex -space-x-3">
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-gray-800 flex items-center justify-center text-white font-bold">C</div>
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 border-2 border-gray-800 flex items-center justify-center text-white font-bold">N</div>
-              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 border-2 border-gray-800 flex items-center justify-center text-white font-bold">E</div>
-            </div>
-            <span className="text-sm text-gray-400">Join <strong className="text-white"> learners</strong> worldwide</span>
-          </div>
-        </div>
-        
-        {/* Hero Image */}
-        <div className="flex-1 flex items-center justify-center">
-          <img
-            src="/images/hero.png"
-            alt="IgboMadeEasy App"
-            className="w-1/2 rounded-2xl"
-            onError={(e) => { (e.target as HTMLImageElement).src = '/images/hero-placeholder.svg'; }}
-          />
-        </div>
-      </section>
+        </section>
 
-      {/* Features Section */}
-      <section className="px-6 py-20 border-t border-gray-800">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold mb-4 text-center text-white">Our features</h2>
-          <p className="text-center text-gray-400 mb-12">
-            Learn with the best tools available. Our platform offers everything you need to master Igbo.
-          </p>
+        <section className="mx-auto max-w-6xl px-4">
+          <div className="rounded-[2rem] bg-[#03050d] p-8 text-white shadow-[0_24px_60px_rgba(6,8,15,0.35)] sm:p-10">
+            <div className="mb-8 flex flex-col items-start justify-between gap-5 md:flex-row md:items-end">
+              <h3 className="max-w-xl text-5xl font-bold leading-[0.92] tracking-[-0.045em]">
+                Daily reminders to repeat meaningful phrases until they become part of you.
+              </h3>
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full border border-white/30 px-5 py-2 text-sm font-semibold text-white hover:border-white"
+              >
+                Download now
+              </a>
+            </div>
 
-          {/* Four-block panel */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-            <div className="rounded-xl p-6 border border-gray-700 hover:border-gray-600 transition" style={{ backgroundColor: 'rgba(255, 222, 146, 0.05)' }}>
-              <img src="/images/lessons-icon.svg" alt="Lessons" className="w-8 h-8 mb-3" />
-              <h3 className="font-semibold text-white mb-2">30+ Lessons</h3>
-              <p className="text-sm text-gray-400">From beginner to advanced</p>
-            </div>
-            <div className="rounded-xl p-6 border border-gray-700 hover:border-gray-600 transition" style={{ backgroundColor: 'rgba(255, 222, 146, 0.05)' }}>
-              <img src="/images/pronunciation-icon.svg" alt="Pronunciation" className="w-8 h-8 mb-3" />
-              <h3 className="font-semibold text-white mb-2">Pronunciation</h3>
-              <p className="text-sm text-gray-400">Native speaker audio</p>
-            </div>
-            <div className="rounded-xl p-6 border border-gray-700 hover:border-gray-600 transition" style={{ backgroundColor: 'rgba(255, 222, 146, 0.05)' }}>
-              <img src="/images/offline-icon.svg" alt="Offline Mode" className="w-8 h-8 mb-3" />
-              <h3 className="font-semibold text-white mb-2">Offline Mode</h3>
-              <p className="text-sm text-gray-400">Learn anywhere, anytime</p>
-            </div>
-            <div className="rounded-xl p-6 border border-gray-700 hover:border-gray-600 transition" style={{ backgroundColor: 'rgba(255, 222, 146, 0.05)' }}>
-              <img src="/images/reminders-icon.svg" alt="Daily Reminders" className="w-8 h-8 mb-3" />
-              <h3 className="font-semibold text-white mb-2">Daily Reminders</h3>
-              <p className="text-sm text-gray-400">Stay consistent with goals</p>
+            <div className="grid gap-4 md:grid-cols-2">
+              {featureCards.map((card) => (
+                <article key={card.title} className="overflow-hidden rounded-3xl border border-white/10 bg-[#0b1122]">
+                  <div className="relative h-52 w-full">
+                    <Image src={card.image} alt={card.title} fill className="object-cover" />
+                  </div>
+                  <div className="p-5">
+                    <h4 className="text-xl font-semibold leading-[1] tracking-[-0.028em]">{card.title}</h4>
+                    <p className="mt-2 text-sm leading-snug text-white/70">{card.subtitle}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
+        </section>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="rounded-lg p-8 border border-gray-700" style={{ backgroundColor: 'rgba(255, 222, 146, 0.03)' }}>
-              <h3 className="text-xl font-bold text-white mb-2">Real-time sync</h3>
-              <p className="text-gray-400 mb-8">
-                Learn Igbo with real-time synchronization across all your devices. Your progress is saved instantly.
-              </p>
-            </div>
-            
-            <div className="rounded-lg p-8 border border-gray-700" style={{ backgroundColor: 'rgba(255, 222, 146, 0.03)' }}>
-              <h3 className="text-xl font-bold text-white mb-2">Easy organization</h3>
-              <p className="text-gray-400 mb-8">
-                Organize your lessons by category, difficulty level, and learning goals.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Section */}
-      <section className="px-6 py-20 border-t border-gray-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-white mb-4">Why Choose IgboMadeEasy?</h2>
-            <p className="text-gray-400 text-lg">Everything you need to become fluent in Igbo</p>
+        <section className="mx-auto mt-24 max-w-5xl px-4">
+          <div className="text-center">
+            <h3 className="text-5xl font-bold leading-[0.9] tracking-[-0.05em]">Simple, transparent pricing</h3>
+            <p className="mt-3 text-base leading-snug text-[#41506a]">Unlock full access and elevate your learning experience.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="p-8 rounded-2xl border border-gray-700">
-              <img src="/images/spaced-repetition-icon.svg" alt="Spaced Repetition" className="w-12 h-12 mb-4" />
-              <h3 className="text-2xl font-bold text-white mb-3">Spaced Repetition</h3>
-              <p className="text-gray-400">
-                Our algorithm intelligently spaces out your reviews to maximize retention and build long-term memory.
-              </p>
-            </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <article className="rounded-3xl border border-black/10 bg-white p-7">
+              <p className="text-sm font-semibold text-[#344054]">Free</p>
+              <p className="mt-1 text-xs text-[#6b7280]">For getting started</p>
+              <div className="mt-4 flex items-end gap-1">
+                <span className="text-5xl font-bold leading-none tracking-[-0.04em]">$0</span>
+                <span className="mb-1 text-sm text-[#64748b]">forever</span>
+              </div>
 
-            <div className="p-8 rounded-2xl border border-gray-700">
-              <img src="/images/personalized-icon.svg" alt="Personalized Learning" className="w-12 h-12 mb-4" />
-              <h3 className="text-2xl font-bold text-white mb-3">Personalized Learning</h3>
-              <p className="text-gray-400">
-                Lessons adapt to your learning pace and style, ensuring you stay engaged and making progress.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-gray-700">
-              <img src="/images/cultural-icon.svg" alt="Cultural Context" className="w-12 h-12 mb-4" />
-              <h3 className="text-2xl font-bold text-white mb-3">Cultural Context</h3>
-              <p className="text-gray-400">
-                Learn not just the language, but the rich culture and traditions behind Igbo communication.
-              </p>
-            </div>
-
-            <div className="p-8 rounded-2xl border border-gray-700">
-              <img src="/images/progress-icon.svg" alt="Progress Tracking" className="w-12 h-12 mb-4" />
-              <h3 className="text-2xl font-bold text-white mb-3">Progress Tracking</h3>
-              <p className="text-gray-400">
-                Detailed analytics show your progress, identify weak areas, and celebrate your achievements.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="px-6 py-20 border-t border-gray-800">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-4xl font-bold text-white mb-4">Ready to Learn Igbo?</h2>
-          <p className="text-gray-400 text-lg mb-8">Start with our free plan and unlock the beauty of the Igbo language. No credit card required.</p>
-          
-          <div className="flex gap-4 justify-center flex-wrap">
-            <button className="px-8 py-4 rounded-lg font-semibold text-black transition hover:opacity-90" style={{ backgroundColor: '#FFDE92' }}>
-              Start Free Today
-            </button>
-            <Link href="/pricing" className="px-8 py-4 rounded-lg font-semibold border-2 text-white hover:bg-gray-900 transition" style={{ borderColor: '#FFDE92' }}>
-              See Pricing Plans
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t border-gray-800 py-8">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="grid md:grid-cols-4 gap-8 mb-8">
-            <div>
-              <h4 className="font-semibold text-white mb-4">IgboMadeEasy</h4>
-              <p className="text-gray-400 text-sm">Learn Igbo at your own pace with interactive lessons and daily practice reminders.</p>
-            </div>
-            <div>
-              <h4 className="font-semibold text-white mb-4">Product</h4>
-              <ul className="space-y-2 text-gray-400 text-sm">
-                <li><a href="#" className="hover:text-white transition">Features</a></li>
-                <li><a href="/pricing" className="hover:text-white transition">Pricing</a></li>
-                <li><a href="#" className="hover:text-white transition">Download</a></li>
+              <ul className="mt-8 space-y-3 text-sm text-[#334155]">
+                <li>✓ Five interactive lessons</li>
+                <li>✓ Offline access to lessons</li>
               </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-white mb-4">Company</h4>
-              <ul className="space-y-2 text-gray-400 text-sm">
-                <li><a href="#" className="hover:text-white transition">About</a></li>
-                <li><a href="#" className="hover:text-white transition">Blog</a></li>
-                <li><a href="#" className="hover:text-white transition">Contact</a></li>
+
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-8 inline-block w-full rounded-xl bg-[#f1f5f9] px-4 py-3 text-center text-sm font-semibold text-[#0f172a]"
+              >
+                Start for free
+              </a>
+            </article>
+
+            <article className="rounded-3xl border border-[#c7d2fe] bg-white p-7 shadow-[0_12px_32px_rgba(99,102,241,0.14)]">
+              <div className="flex items-center justify-between">
+                <p className="text-sm font-semibold text-[#4f46e5]">Premium</p>
+                <span className="rounded-full bg-[#eef2ff] px-3 py-1 text-xs font-semibold text-[#4f46e5]">Save 17%</span>
+              </div>
+              <p className="mt-1 text-xs text-[#64748b]">Everything you need to master it</p>
+
+              <div className="mt-4 flex items-end gap-2">
+                <span className="text-5xl font-bold leading-none tracking-[-0.04em]">$7.99</span>
+                <span className="mb-1 text-sm text-[#64748b]">per month</span>
+              </div>
+              <p className="mt-2 text-xs text-[#64748b]">or $79.99 billed yearly</p>
+
+              <ul className="mt-8 space-y-3 text-sm text-[#334155]">
+                <li>✓ All 30+ interactive lessons</li>
+                <li>✓ Daily practice reminders</li>
+                <li>✓ Streak tracking and rewards</li>
+                <li>✓ Everything in the Free plan</li>
               </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold text-white mb-4">Legal</h4>
-              <ul className="space-y-2 text-gray-400 text-sm">
-                <li><a href="#" className="hover:text-white transition">Privacy</a></li>
-                <li><a href="#" className="hover:text-white transition">Terms</a></li>
-              </ul>
-            </div>
+
+              <Link href="/pricing" className="mt-8 inline-block w-full rounded-xl bg-[#0b1230] px-4 py-3 text-center text-sm font-semibold text-white">
+                Upgrade to premium
+              </Link>
+            </article>
           </div>
-          
-          <div className="border-t border-gray-700 pt-8 text-center text-gray-400 text-sm">
-            <p>&copy; 2026 IgboMadeEasy. All rights reserved.</p>
-          </div>
-        </div>
-      </footer>
+        </section>
+
+        <RecentPosts />
+      </main>
     </div>
   );
 }
