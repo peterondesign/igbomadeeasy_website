@@ -14,6 +14,7 @@ type SiteNavProps = {
 };
 
 const APP_STORE_URL = 'https://apps.apple.com/';
+const CONTACT_URL = 'https://tally.so/r/1ApLk1';
 
 const navItems: NavItem[] = [
   { href: '/pricing', label: 'Pricing' },
@@ -47,6 +48,9 @@ export default function SiteNav({ active }: SiteNavProps) {
                 </Link>
               );
             })}
+            <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="text-sm text-white/75 transition hover:text-white">
+              Contact
+            </a>
           </nav>
 
           <a
@@ -86,6 +90,9 @@ export default function SiteNav({ active }: SiteNavProps) {
             <Link href="/blog" className="block rounded-xl px-3 py-2 text-sm text-white/85 hover:bg-white/10" onClick={() => setOpen(false)}>
               Blog
             </Link>
+            <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="block rounded-xl px-3 py-2 text-sm text-white/85 hover:bg-white/10">
+              Contact
+            </a>
             <a
               href={APP_STORE_URL}
               target="_blank"

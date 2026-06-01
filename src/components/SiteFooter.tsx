@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 const APP_STORE_URL = 'https://apps.apple.com/';
+const CONTACT_URL = 'https://tally.so/r/1ApLk1';
 
 export default function SiteFooter() {
   return (
@@ -24,6 +25,9 @@ export default function SiteFooter() {
           <Link href="/privacy" className="hover:text-black">
             Privacy
           </Link>
+          <a href={CONTACT_URL} target="_blank" rel="noreferrer" className="hover:text-black">
+            Contact
+          </a>
           <a href={APP_STORE_URL} target="_blank" rel="noreferrer" className="hover:text-black">
             Download for free
           </a>
