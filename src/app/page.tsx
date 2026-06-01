@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import SiteNav from '../components/SiteNav';
 import RecentPosts from '../components/RecentPosts';
+import SiteFooter from '../components/SiteFooter';
 
 const APP_STORE_URL = 'https://apps.apple.com/';
 
@@ -72,14 +73,19 @@ export default function Home() {
               <h3 className="max-w-xl text-5xl font-bold leading-[0.92] tracking-[-0.045em]">
                 Daily reminders to repeat meaningful phrases until they become part of you.
               </h3>
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-full border border-white/30 px-5 py-2 text-sm font-semibold text-white hover:border-white"
-              >
-                Download now
-              </a>
+              <div className="w-full max-w-[320px] md:text-right">
+                <p className="mb-3 text-xs leading-snug text-white/65">
+                  “Last week I surprised my mum by greeting her in Igbo and holding a short conversation. With this app, learning Igbo feels so natural.”
+                </p>
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-block rounded-full border border-white/30 px-5 py-2 text-sm font-semibold text-white hover:border-white"
+                >
+                  Download now
+                </a>
+              </div>
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
@@ -144,8 +150,7 @@ export default function Home() {
               <ul className="mt-8 space-y-3 text-sm text-[#334155]">
                 <li>✓ All 30+ interactive lessons</li>
                 <li>✓ Daily practice reminders</li>
-                <li>✓ Streak tracking and rewards</li>
-                <li>✓ Everything in the Free plan</li>
+                <li>✓ Streak tracking</li>
               </ul>
 
               <Link href="/pricing" className="mt-8 inline-block w-full rounded-xl bg-[#0b1230] px-4 py-3 text-center text-sm font-semibold text-white">
@@ -157,6 +162,8 @@ export default function Home() {
 
         <RecentPosts />
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

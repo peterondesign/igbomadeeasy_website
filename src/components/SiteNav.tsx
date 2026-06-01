@@ -73,6 +73,13 @@ export default function SiteNav({ active }: SiteNavProps) {
 
         <div className={`overflow-hidden transition-all duration-300 md:hidden ${open ? 'max-h-56 pt-3' : 'max-h-0'}`}>
           <div className="space-y-1 rounded-2xl border border-white/10 bg-white/5 p-2">
+            <Link
+              href="/"
+              className={`block rounded-xl px-3 py-2 text-sm ${active === 'home' ? 'bg-white/15 text-white' : 'text-white/85 hover:bg-white/10'}`}
+              onClick={() => setOpen(false)}
+            >
+              Home
+            </Link>
             <Link href="/pricing" className="block rounded-xl px-3 py-2 text-sm text-white/85 hover:bg-white/10" onClick={() => setOpen(false)}>
               Pricing
             </Link>

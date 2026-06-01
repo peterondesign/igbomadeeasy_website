@@ -1,4 +1,5 @@
 import SiteNav from '../../components/SiteNav';
+import SiteFooter from '../../components/SiteFooter';
 
 const APP_STORE_URL = 'https://apps.apple.com/';
 
@@ -56,8 +57,7 @@ export default function PricingPage() {
             <ul className="mt-8 space-y-3 text-sm text-[#334155]">
               <li>✓ All 30+ interactive lessons</li>
               <li>✓ Daily practice reminders</li>
-              <li>✓ Streak tracking and rewards</li>
-              <li>✓ Everything in the Free plan</li>
+              <li>✓ Streak tracking</li>
             </ul>
 
             <a
@@ -71,6 +71,8 @@ export default function PricingPage() {
           </article>
         </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

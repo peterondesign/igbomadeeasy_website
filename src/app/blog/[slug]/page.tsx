@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import SiteNav from '../../../components/SiteNav';
+import SiteFooter from '../../../components/SiteFooter';
 import { blogPosts } from '../../../data/blogPosts';
 
 type BlogDetailPageProps = {
@@ -46,6 +47,8 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
           ))}
         </article>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }
