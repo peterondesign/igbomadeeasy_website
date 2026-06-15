@@ -1,7 +1,7 @@
 import SiteNav from '../../components/SiteNav';
 import SiteFooter from '../../components/SiteFooter';
 
-const APP_STORE_URL = 'https://apps.apple.com/';
+const APP_STORE_URL = 'https://apps.apple.com/us/app/igbo-made-easy/id6773379343';
 
 export default function PricingPage() {
   return (

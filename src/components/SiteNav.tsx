@@ -13,7 +13,7 @@ type SiteNavProps = {
   active: 'home' | 'pricing' | 'blog';
 };
 
-const APP_STORE_URL = 'https://apps.apple.com/';
+const APP_STORE_URL = 'https://apps.apple.com/us/app/igbo-made-easy/id6773379343';
 const CONTACT_URL = 'https://tally.so/r/1ApLk1';
 
 const navItems: NavItem[] = [
